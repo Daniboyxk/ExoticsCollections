@@ -257,7 +257,7 @@ async function initStockPage() {
     grid.innerHTML = filtered
       .map((car, idx) => {
         const carUrl = `car.html?id=${encodeURIComponent(car.slug || car.id)}`;
-        const isFeaturedFirst = idx === 0 ? 'stock-dealer-card--featured' : '';
+        const isFeaturedFirst = '';
 
         // Status badge
         let badgeHtml = '';

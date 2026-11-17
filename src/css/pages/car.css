@@ -24,17 +24,17 @@
   color: var(--champagne-light);
 }
 
-/* 1. Multi-Angle Gallery Stage — Full-Bleed Edge-to-Edge Framing (Zero Side Borders) */
+/* 1. Multi-Angle Gallery Stage — Monumental Showcase Proportions (Fase 1 Reversible) */
 .gallery-stage {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 1.85fr 1fr;
   gap: 12px;
   margin-bottom: 2rem;
 }
 
 .gallery-main {
   position: relative;
-  height: clamp(320px, 54vw, 540px);
+  height: clamp(380px, 56vh, 620px);
   background: #060709;
   border: 1px solid var(--border-hairline);
   overflow: hidden;
@@ -450,7 +450,16 @@
 
 @media (max-width: 600px) {
   .datenblatt-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .datenblatt-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.85rem 0.9rem;
+  }
+  .datenblatt-cell__val {
+    text-align: left;
   }
 }
 

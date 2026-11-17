@@ -177,18 +177,10 @@ async function initCarDetailPage() {
     });
   });
 
-  const deliveryCondVal = car.parsedDescription.transferFeeNote
-    ? car.parsedDescription.transferFeeNote
-    : 'Revisado · Gestión integral';
-
-  if (!allDossierItems.some((r) => /Garantía/i.test(r.label))) {
+  if (!allDossierItems.length) {
     allDossierItems.push({ label: 'Garantía Incluida', val: '12 Meses Cobertura Europea' });
+    allDossierItems.push({ label: 'Auditoría Exotics', val: '150 Puntos de control peritados' });
   }
-  if (!allDossierItems.some((r) => /Entrega/i.test(r.label))) {
-    allDossierItems.push({ label: 'Condiciones & Entrega', val: deliveryCondVal });
-  }
-  allDossierItems.push({ label: 'Protocolo Exotics', val: '150 Puntos de control peritados' });
-  allDossierItems.push({ label: 'Diagnosis Centralitas', val: 'Diagnosis electrónica oficial sin averías registradas' });
 
   function isPortraitAsset(url) {
     const m = String(url || '').match(/-(\d+)x(\d+)\./);
@@ -356,7 +348,7 @@ async function initCarDetailPage() {
                     <span class="datenblatt-summary-badge">AUDITADO POR MARC IBÁÑEZ</span>
                   </div>
                   <div class="datenblatt-summary-text">
-                    ${car.parsedDescription.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+                    ${car.parsedDescription.paragraphs.slice(0, 1).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
                   </div>
                 </div>`
               : ''
@@ -379,32 +371,13 @@ async function initCarDetailPage() {
         </section>
       </div>
 
-      <!-- Sticky Right Concierge Sidebar -->
+      <!-- Sticky Right Concierge Sidebar (Streamlined — Fase 1) -->
       <aside class="concierge-card" aria-label="Atención Directa">
         <span class="concierge-card__eyebrow">ATENCIÓN DIRECTA CON MARC IBÁÑEZ · BARCELONA</span>
         <h2 class="concierge-card__title">Gestionar Unidad con Marc</h2>
         <p class="concierge-card__desc">
-          Trato directo 1 a 1 sin comerciales. Solicita vídeos en detalle, historial documental o cita privada.
+          Trato directo 1 a 1 sin intermediarios. Vídeos en detalle o cita privada en Barcelona.
         </p>
-
-        <div class="concierge-quick-grid">
-          <div class="concierge-quick-cell">
-            <span>KILÓMETROS</span>
-            <strong>${escapeHtml(car.km)}</strong>
-          </div>
-          <div class="concierge-quick-cell">
-            <span>AÑO</span>
-            <strong>${escapeHtml(car.year)}</strong>
-          </div>
-          <div class="concierge-quick-cell">
-            <span>CAMBIO</span>
-            <strong>${escapeHtml(car.transmission)}</strong>
-          </div>
-          <div class="concierge-quick-cell">
-            <span>COMBUSTIBLE</span>
-            <strong>${escapeHtml(car.fuel)}</strong>
-          </div>
-        </div>
 
         <div class="concierge-cta-stack">
           <a href="${escapeHtml(interestUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
