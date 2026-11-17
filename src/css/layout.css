@@ -2,7 +2,7 @@
    GLOBAL LAYOUT: UNIFIED HEADER, MOBILE/TABLET DRAWER, FOOTER & FLOATING WA
    ========================================================================== */
 
-/* 1. Site Header — Elegant Subtle Gradient at Bottom Edge (Zero Text Clashing) */
+/* 1. Site Header — Subtle Vertical Gradient Fade (Zero Hard Line, Smooth Transition) */
 .site-header {
   position: fixed;
   top: 0;
@@ -13,32 +13,28 @@
   padding-top: env(safe-area-inset-top, 0px);
   background: linear-gradient(
     to bottom,
-    rgba(6, 7, 9, 0.98) 0%,
-    rgba(6, 7, 9, 0.94) 50%,
-    rgba(6, 7, 9, 0.60) 78%,
+    rgba(6, 7, 9, 0.94) 0%,
+    rgba(6, 7, 9, 0.72) 55%,
+    rgba(6, 7, 9, 0.25) 84%,
     rgba(6, 7, 9, 0) 100%
   );
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 65%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom: none;
   box-shadow: none;
-  transition: background 0.35s ease, -webkit-mask-image 0.35s ease, mask-image 0.35s ease;
+  transition: background 0.32s ease, -webkit-backdrop-filter 0.32s ease, backdrop-filter 0.32s ease;
 }
 
 .site-header.is-scrolled {
   background: linear-gradient(
     to bottom,
-    rgba(6, 7, 9, 0.99) 0%,
-    rgba(6, 7, 9, 0.96) 60%,
-    rgba(6, 7, 9, 0.75) 84%,
+    rgba(6, 7, 9, 0.98) 0%,
+    rgba(6, 7, 9, 0.90) 62%,
+    rgba(6, 7, 9, 0.45) 88%,
     rgba(6, 7, 9, 0) 100%
   );
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.6) 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.6) 88%, transparent 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   border-bottom: none;
   box-shadow: none;
 }
@@ -50,10 +46,8 @@ body.has-drawer-open {
 
 body.has-drawer-open .site-header {
   background: rgba(6, 7, 9, 0.98);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  -webkit-mask-image: none;
-  mask-image: none;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
 }
@@ -176,15 +170,6 @@ body.has-drawer-open .site-header {
   border-color: #e2c99d;
   transform: translateY(-1px);
   box-shadow: 0 4px 15px rgba(213, 186, 140, 0.4);
-}
-
-/* Header WhatsApp CTA — Hides smoothly when scrolled past hero section because floating WA button takes over */
-body.is-scrolled-past-hero .btn-nav-concierge {
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
-  transform: translateY(-4px) scale(0.96);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 }
 
 @media (max-width: 768px) {
@@ -704,8 +689,8 @@ body.no-banner .cookie-banner {
 }
 
 .cookie-btn--accept:hover {
-  background: var(--champagne-bright);
-  border-color: var(--champagne-bright);
+  background: var(--champagne-light);
+  border-color: var(--champagne-light);
 }
 
 @media (max-width: 768px) {

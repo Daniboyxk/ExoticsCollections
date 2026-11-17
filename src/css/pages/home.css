@@ -484,26 +484,26 @@
   grid-template-columns: 110px 1fr;
   gap: 1.5rem;
   align-items: center;
-  max-width: 860px;
+  width: 100%;
   padding: 1.75rem;
   background: var(--bg-graphite);
   border: 1px solid var(--border-hairline);
   border-left: 2px solid var(--champagne);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .curator-team-pair {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  max-width: 860px;
-  background: var(--border-hairline);
-  border: 1px solid var(--border-hairline);
+  gap: 12px;
+  width: 100%;
   margin-bottom: 2rem;
 }
 
 .curator-team-mini {
   background: var(--bg-graphite);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid rgba(203, 176, 132, 0.45);
   padding: 1.25rem 1.4rem;
   display: flex;
   align-items: flex-start;

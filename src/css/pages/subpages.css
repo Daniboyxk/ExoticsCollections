@@ -5,13 +5,17 @@
 /* Page Hero Header (Subpages — Extends seamlessly behind transparent navbar) */
 .subpage-hero {
   padding: clamp(2.5rem, 5vw, 4.5rem) 0 3.5rem;
-  background: #000000;
+  background: var(--bg-obsidian);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .page-offset > .subpage-hero:first-child {
   margin-top: calc(-1 * (var(--header-h) + env(safe-area-inset-top, 0px)));
   padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(2.5rem, 5vw, 4.5rem));
+}
+
+.page-offset > .subpage-hero--split:first-child {
+  margin-top: 0;
 }
 
 .subpage-hero .hero-title {
@@ -128,9 +132,9 @@
 }
 
 .container--split-hero {
-  max-width: var(--container-max, 1440px) !important;
+  max-width: var(--container-max) !important;
   margin: 0 auto !important;
-  padding: 0 var(--space-gutter, 2rem) !important;
+  padding: 0 var(--container-pad) !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -348,7 +352,7 @@
   }
 
   .split-hero-content {
-    padding: 0 1.5rem !important;
+    padding: 0.5rem 0 !important;
     max-width: 100%;
   }
 
@@ -369,7 +373,7 @@
   }
 
   .split-hero-content {
-    padding: 0 1rem !important;
+    padding: 0.5rem 0 !important;
   }
 
   .split-hero-content .hero-actions {
@@ -682,7 +686,7 @@
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-top: 1px solid rgba(203, 176, 132, 0.45);
   border-left: 2px solid #cbb084;
-  border-radius: 6px;
+  border-radius: 0;
   box-shadow:
     0 25px 65px -15px rgba(0, 0, 0, 0.90),
     0 10px 25px -5px rgba(0, 0, 0, 0.70),

@@ -75,13 +75,13 @@
 /* 2. Editorial & Technical Section Headers (Original Typography Restored) */
 .editorial-section {
   padding: 3.5rem 0 4.5rem;
-  background: #000000;
+  background: var(--bg-obsidian);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   position: relative;
 }
 
 .editorial-section--alt {
-  background: #060709;
+  background: var(--bg-graphite);
 }
 
 .section-index-bar {
