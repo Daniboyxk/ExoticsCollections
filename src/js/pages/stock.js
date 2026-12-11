@@ -273,6 +273,12 @@ async function initStockPage() {
               <span class="stock-dealer-card__badge stock-dealer-badge--delivered">ENTREGADO</span>
             </div>
           `;
+        } else {
+          badgeHtml = `
+            <div class="stock-dealer-card__badge-wrap">
+              <span class="stock-dealer-card__badge stock-dealer-badge--available"><span class="stock-badge-dot" aria-hidden="true"></span>EN STOCK</span>
+            </div>
+          `;
         }
 
         // Specs Line: Year · Km · Transmission · Fuel · DGT (Clean Mixed-Case)

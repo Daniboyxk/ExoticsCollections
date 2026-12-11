@@ -733,9 +733,20 @@ body.has-drawer-open .site-header .theme-toggle {
   color: #12141A;
 }
 
+[data-theme="light"] .stock-dealer-badge--available {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(18, 20, 26, 0.18);
+  color: #090B0E;
+}
+
+[data-theme="light"] .stock-badge-dot {
+  background: #9E7E48;
+}
+
 [data-theme="light"] .stock-dealer-badge--reserved {
-  border-color: rgba(158, 126, 72, 0.45);
-  color: #7E6233;
+  background: #d5ba8c;
+  border-color: #b89862;
+  color: #090B0E;
 }
 
 [data-theme="light"] .stock-dealer-badge--delivered {

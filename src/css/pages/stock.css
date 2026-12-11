@@ -469,28 +469,46 @@
 .stock-dealer-card__badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.28rem 0.65rem;
-  background: rgba(10, 11, 14, 0.9);
+  padding: 0.38rem 0.82rem;
+  background: rgba(10, 11, 14, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-tech);
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
   border-radius: 2px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.stock-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #b08d57;
+  display: inline-block;
+  margin-right: 0.45rem;
+  flex-shrink: 0;
+}
+
+.stock-dealer-badge--available {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(18, 20, 26, 0.16);
+  color: #090b0e;
 }
 
 .stock-dealer-badge--reserved {
-  border-color: rgba(203, 176, 132, 0.5);
-  color: #dfc194;
+  background: #d5ba8c;
+  border-color: #e2c99d;
+  color: #090b0e;
 }
 
 .stock-dealer-badge--delivered {
+  background: rgba(12, 14, 18, 0.92);
   border-color: rgba(255, 255, 255, 0.25);
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 /* Card Body */

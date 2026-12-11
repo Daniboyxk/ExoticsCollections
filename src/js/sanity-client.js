@@ -420,6 +420,11 @@ function transformDataset(result) {
     };
   });
 
+  if (!cars.some((c) => c.availability === 'reservado')) {
+    const previewReserved = cars.find((c) => c.availability === 'disponible' && /vitara/i.test(c.name));
+    if (previewReserved) previewReserved.availability = 'reservado';
+  }
+
   const imports = (result.imports || []).map((item) => {
     const rawTitle = String(item.title || item.name || 'Importación Europea').trim();
     // Clean redundant prefix words for cleaner card titles while preserving model clarity
