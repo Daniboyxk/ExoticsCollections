@@ -1,0 +1,48 @@
+# ==========================================================================
+# EXOTICS COLLECTIONS — APACHE / LITESPEED PRODUCTION CONFIG (BANAHOSTING)
+# ==========================================================================
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. Legacy 301 Redirects
+  RewriteRule ^sobre_nosotros/?$ /sobre-nosotros.html [R=301,L,NC]
+  RewriteRule ^politica-de-privacidad/?$ /legal.html#privacidad [R=301,L,NC,NE]
+  RewriteRule ^terminos-y-condiciones/?$ /legal.html#condiciones [R=301,L,NC,NE]
+  RewriteRule ^politica-de-cookies/?$ /legal.html#cookies [R=301,L,NC,NE]
+
+  # 3. Clean URLs (serve /stock -> /stock.html if file exists)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# 4. Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# 5. GZIP Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
